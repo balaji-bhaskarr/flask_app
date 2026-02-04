@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Important Question</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>        
+        /* Whole page styling */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: #ffcce6; /* soft pink background */
+            
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            
+            background: url("background.jpg");
+            background-size: cover;          /* makes it fill the whole screen */
+            background-position: center;     /* centers the image */
+            background-repeat: repeat;    /* prevents tiling */
+            background-attachment: fixed;
+
+        }
+
+        /* Center card with curved corners and contrast color */
+        .card {
+            padding: 40px 40px;      /* spacious */
+            border-radius: 28px;     /* more rounded */
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            position: relative;
+            
+            max-width: 520px;        /* wider card */
+            width: 90vw;             /* responsive on mobile */
+            min-height: 380px;       /* taller card */
+            border: 2px solid #ff99cc;
+
+            background: url("center_pic.jpg");
+            background-size: contain;          /* makes it fill the whole screen */
+            background-position: center;     /* centers the image */
+            background-repeat: no-repeat;    /* prevents tiling */
+            background-attachment: fixed;
+
+            
+            backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                background: rgba(255, 255, 255, 0.65);
+
+        }
+        
+        h1 {
+            font-family: "Quicksand", sans-serif;
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: #cc0066;
+        }
+
+        /* Question image */
+        .question-image {
+            width: 220px;
+            height: 220px;
+            max-width: 70vw;
+            max-height: 70vw;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            border: 3px solid #ff99cc;
+            background-color: #fff;
+        }
+
+        /* Button container */
+        .buttons {
+            margin-top: 20px;
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            height: 140px;        /* vertical space for No to move */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Common button style */
+        .btn {
+            width: 120px;          /* same width */
+            padding: 12px 0;       /* vertical padding only */
+            border-radius: 999px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        /* YES button – fixed on the left */
+        #yesBtn {
+            background-color: #ff1744;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 64, 129, 0.4);
+            font-family: "Quicksand", sans-serif;
+            position: absolute;
+            left: 8px;
+            top: 40px;   /* baseline for both buttons */
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 14px rgba(255, 64, 129, 0.5);
+        }
+
+        /* NO button – moves anywhere inside the container */
+        #noBtn {
+            background-color: #ff1744;
+            color: white;
+            font-family: "Quicksand", sans-serif;
+            position: absolute;
+            right: 8px;
+            top: 40px;   /* same starting level as Yes */
+            transition: left 0.10s ease-out, top 0.10s ease-out, box-shadow 0.1s ease;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #d81b60;
+        }
+
+        /* Final GIF */
+        .final-gif {
+            margin-top: 20px;
+            width: 220px;
+            max-width: 80%;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Slightly bigger buttons on very small screens */
+        @media (max-width: 480px) {
+            .btn {
+                width: 140px;
+                padding: 14px 0;
+                font-size: 18px;
+            }
+            .buttons {
+                height: 150px;
+            }
+        }
+
+        
+        .final-gif {
+            display: block;           /* required for centering */
+            margin: 20px auto 0 auto; /* 🔥 perfectly centered horizontally */
+            width: 220px;             /* or auto or any size you want */
+            max-width: 80%;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- ❓ Question text (Q1, then Q2) -->
+        <h1 id="her_name">Miss Nitya</h1>
+        <h1 id="questionText">Am I getting a second date?</h1>
+
+        <!-- 🖼 Question image (optional, used for Q1 & Q2 or changed between them) -->
+        <!-- Make sure balaji.png is in the same folder as this HTML file -->
+        <img
+            id="questionImage"
+            class="question-image"
+            src="our_pic.jpeg"
+            alt="Question Image"
+        />
+
+        <!-- 🔘 Buttons area -->
+        <div class="buttons" id="buttonsContainer">
+            <button id="yesBtn" class="btn">Yes</button>
+            <button id="noBtn" class="btn">No</button>
+        </div>
+
+        <!-- ✅ Final text / messages -->
+        <div id="message" class="message"></div>
+
+        <!-- 🎉 Final GIF, shown after Yes on Q2 -->
+        <!-- Replace final.gif with your own GIF file name -->
+        <img
+            id="finalGif"
+            class="final-gif"
+            src="heart_floss.gif"
+            alt="Celebration GIF"
+            style="display: none;"
+        />
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const message = document.getElementById("message");
+        const buttonsContainer = document.getElementById("buttonsContainer");
+        const questionText = document.getElementById("questionText");
+        const questionImage = document.getElementById("questionImage");
+        const finalGif = document.getElementById("finalGif");
+        const herName = document.getElementById("her_name")
+
+        // Track which question we are on
+        let step = 1; // 1 = Q1, 2 = Q2, 3 = Final screen
+
+        // When user clicks YES
+        yesBtn.addEventListener("click", () => {
+            if (step === 1) {
+                // 👉 Move from Question 1 to Question 2
+                step = 2;
+                message.textContent = "";
+                resetButtonPositions();
+                herName.style.display = "none"
+                // 🔹 Change the question text
+                questionText.textContent = "Yay! So… when do I get to see you again?";
+                yesBtn.textContent = "Very Soon"
+                noBtn.textContent = "Soon"
+                // 🔹 Optionally change the image for Q2 (or reuse the same)
+                // e.g. questionImage.src = "second-image.png";
+                // If you don't want an image for Q2, you can hide it:
+                // questionImage.style.display = "none";
+
+            } else if (step === 2) {
+                // 👉 They said YES again, show final message & GIF
+                step = 3;
+                herName.style.display = "none"
+                questionImage.style.display = "none"
+                // Hide buttons so they can't click more
+                buttonsContainer.style.display = "none"
+
+                // Optional: hide the question image, or change the title
+                // questionImage.style.display = "none";
+                questionText.style.display = "none" //Hurrayyyy! ";
+
+                // 💬 Final text
+                message.textContent = "Hurrayyyy! 🎉 You are the best!! 🫶❤️";
+
+                // 🎞 Show GIF
+                finalGif.style.display = "block";
+
+                
+                fetch("https://YOUR-BACKEND-URL/record", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ answer: "final_yes", time: Date.now()})
+                });
+
+                
+                fetch("https://YOUR-BACKEND-URL/record", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        question: "Am I getting a second date?",
+                        step: 2,
+                        answer: "yes",
+                        time: Date.now()
+                    }),
+                }).catch((err) => {
+                    console.error("Failed to record answer:", err);
+                    // you might optionally show a tiny console log; no need to tell the user
+                });
+
+
+            }
+        });
+
+
+        
+        function resetButtonPositions() {
+            // Reset YES button to its original position
+            yesBtn.style.left = "8px";
+            yesBtn.style.top = "40px";
+
+            // Reset NO button to its original starting position on the right
+            // Clear any previous 'left' set by JS so CSS/right works correctly
+            noBtn.style.left = "";
+            noBtn.style.right = "8px";
+            noBtn.style.top = "40px";
+        }
+
+
+        /**
+         * Move the NO button randomly anywhere inside the buttons container.
+         * Ensure it NEVER overlaps with the YES button.
+         */
+        function moveNoButton() {
+            // If we're on the final step, no need to move (buttons may be hidden)
+            if (step >= 3) return;
+
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const yesRect = yesBtn.getBoundingClientRect();
+            const noRect = noBtn.getBoundingClientRect();
+
+            const containerLeft = containerRect.left;
+            const containerTop = containerRect.top;
+
+            // YES button bounds relative to container
+            const yesLeft = yesRect.left - containerLeft;
+            const yesRight = yesRect.right - containerLeft;
+            const yesTop = yesRect.top - containerTop;
+            const yesBottom = yesRect.bottom - containerTop;
+
+            const noWidth = noRect.width;
+            const noHeight = noRect.height;
+
+            // NO can move anywhere inside the container
+            const maxX = containerRect.width - noWidth;
+            const maxY = containerRect.height - noHeight;
+
+            let newX, newY;
+            let overlaps;
+            let tries = 0;
+
+            do {
+                newX = Math.random() * maxX;
+                newY = Math.random() * maxY;
+
+                const noLeft = newX;
+                const noRight = newX + noWidth;
+                const noTop = newY;
+                const noBottom = newY + noHeight;
+
+                const horizontallyOverlaps = noLeft < yesRight && noRight > yesLeft;
+                const verticallyOverlaps = noTop < yesBottom && noBottom > yesTop;
+                overlaps = horizontallyOverlaps && verticallyOverlaps;
+
+                tries++;
+            } while (overlaps && tries < 30); // safety cap
+
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        }
+
+        
+        function handleProximity(e) {
+            // Only do this while we are in question steps (1 or 2)
+            if (step >= 3) return;
+
+            const noRect = noBtn.getBoundingClientRect();
+
+            // Center of the No button
+            const noCenterX = noRect.left + noRect.width / 2;
+            const noCenterY = noRect.top + noRect.height / 2;
+
+            // Mouse position
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            const dx = mouseX - noCenterX;
+            const dy = mouseY - noCenterY;
+
+            const distance = Math.hypot(dx, dy);  // √(dx² + dy²)
+
+            const triggerRadius = 70; // 🔥 adjust: bigger = more "nervous" No button
+
+            if (distance < triggerRadius) {
+                moveNoButton();
+            }
+        }
+
+
+        // Desktop interactions for NO
+        noBtn.addEventListener("mouseover", moveNoButton);
+        noBtn.addEventListener("mousedown", moveNoButton);
+        buttonsContainer.addEventListener("mousemove", handleProximity);
+        // Mobile / touch interactions for NO
+        noBtn.addEventListener("touchstart", function (e) {
+            e.preventDefault(); // prevent touch from also triggering click
+            moveNoButton();
+        }, { passive: false });
+    </script>
+</body>
+</html>
